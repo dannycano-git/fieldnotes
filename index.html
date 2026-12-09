@@ -167,6 +167,16 @@ body.web .ckwrap{bottom:calc(env(safe-area-inset-bottom) + 12px)}
 .isa{color:#56735F;font-size:18px;margin-top:14px}
 .ost b svg{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){.isc.on{animation:none}}
+
+#ish .sh{top:calc(env(safe-area-inset-top) + 8px);display:flex;flex-direction:column;overflow-y:auto}
+#ish .grab{margin-bottom:12px}
+#ish .sh .oh{font-size:clamp(28px,8.5vw,34px)!important;line-height:.95}
+#ish .istp{margin-top:14px}
+#ish .ihint{font:400 12px/1.4 'Geist Mono',monospace;color:var(--mut);margin:6px 0 0}
+#ish .ost{margin-top:22px}
+#ish #ishx{margin-top:auto}
+#onb .osl.oinst{justify-content:flex-start;padding-top:calc(env(safe-area-inset-top) + 8px)}
+#onb .ihint{font:400 12px/1.4 'Geist Mono',monospace;color:var(--mut);margin:6px 0 0}
 #lkpop{position:fixed;z-index:58;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:99px;background:var(--ink);color:var(--bg);font:700 13px 'Hanken Grotesk',sans-serif;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}#lkpop::before{content:'';position:absolute;left:50%;top:-5px;width:10px;height:10px;background:var(--ink);transform:translateX(-50%) rotate(45deg);border-radius:2px}
 .ins{margin-left:0!important}
 #onb{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 0 calc(env(safe-area-inset-bottom) + 18px)}
@@ -748,7 +758,7 @@ function instStrip(k){const S=k.AND?[['dots','Menu'],['add','Install'],['ok','Do
  return `<div class="istp" aria-hidden="true">${S.map((x,i)=>`<div class="isi"><span class="isc${i===0?' on':''}">${SI[x[0]]}</span><small>${x[1]}</small></div>${i<S.length-1?'<span class="isa">›</span>':''}`).join('')}</div>`}
 function instArw(k){return k.ARW?`<div class="oarw ${k.ARW}" aria-hidden="true"><span>${k.ARW==='ios26'?'Tap ≡':k.ARW==='ios18'?'Tap Share':'Tap ⋮'}</span><svg width="16" height="20" viewBox="0 0 16 20"><path d="M8 1v16M2 11l6 7 6-7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`:''}
 function installSheet(){closeDr(true);if(document.getElementById('ish'))return;const k=devK(),o=document.createElement('div');o.id='ish';o.setAttribute('role','dialog');o.setAttribute('aria-label','Get the full app');
- o.innerHTML=`<div class="sc"></div><div class="sh ${k.ARW==='ios26'||k.ARW==='ios18'?'lift':''}"><i class="grab"></i><p class="ok">last step</p><h2 class="oh">GET THE<br>FULL APP</h2>${instStrip(k)||'<p class="op">Add it to your Home Screen. It opens full screen, with no browser bars.</p>'}<div class="ost">${instSteps(k)}</div><button class="btn full ghost" id="ishx">I’ll do it later</button></div>${instArw(k)}`;
+ o.innerHTML=`<div class="sc"></div><div class="sh ${k.ARW==='ios26'||k.ARW==='ios18'?'lift':''}"><i class="grab"></i><p class="ok">last step</p><h2 class="oh">GET THE<br>FULL APP</h2>${instStrip(k)?instStrip(k)+'<p class="ihint">Follow these icons, left to right. They stay in view when Safari’s menus open.</p>':'<p class="op">Add it to your Home Screen. It opens full screen, with no browser bars.</p>'}<div class="ost">${instSteps(k)}</div><button class="btn full ghost" id="ishx">I’ll do it later</button></div>${instArw(k)}`;
  document.body.appendChild(o);const sh=o.querySelector('.sh'),sc=o.querySelector('.sc'),aw=o.querySelector('.oarw');
  if(RM){sc.style.opacity=1}else{sh.animate([{transform:'translateY(100%)'},{transform:'none'}],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'});sc.animate([{opacity:0},{opacity:1}],{duration:300,fill:'forwards'})}
  setTimeout(()=>aw&&aw.classList.add('on'),RM?0:420);
@@ -778,7 +788,7 @@ function onboard(){
  <section class="osl"><p class="ok">ug_x_winter / devotional</p><h2 class="oh">FIELD<br>NOTES</h2><p class="op">40 days in the Word. One day at a time.</p></section>
  <section class="osl"><p class="ok">how each day works</p><h2 class="oh" style="font-size:clamp(40px,13vw,56px)">S·O·A·P</h2><div class="sp4"><div><b>S</b><span><strong>Scripture</strong>Read today’s passage</span></div><div><b>O</b><span><strong>Observation</strong>What stands out to you?</span></div><div><b>A</b><span><strong>Application</strong>How will you live it?</span></div><div><b>P</b><span><strong>Prayer</strong>Talk to God about it</span></div></div></section>
  <section class="osl"><p class="ok">one a day</p><h2 class="oh" style="font-size:clamp(40px,13vw,56px)">FIND THE WORD</h2><p class="op">Finish all four steps to find that day’s hidden word. A new day unlocks every night at midnight.</p><div class="ostrip"><i class="f">1</i><i class="k">${LKI}</i><i>3</i><i>4</i><i>5</i></div></section>
- ${INST?`<section class="osl"><p class="ok">last step</p><h2 class="oh" style="font-size:clamp(40px,13vw,56px)">GET THE<br>FULL APP</h2>${instStrip(devK())||'<p class="op">Add it to your Home Screen. It opens full screen, with no browser bars.</p>'}<div class="ost">${instSteps(devK())}</div></section>`:''}
+ ${INST?`<section class="osl oinst"><p class="ok">last step</p><h2 class="oh" style="font-size:clamp(30px,9vw,38px)">GET THE<br>FULL APP</h2>${instStrip(devK())?instStrip(devK())+'<p class="ihint">Follow these icons, left to right. They stay in view when Safari’s menus open.</p>':'<p class="op">Add it to your Home Screen. It opens full screen, with no browser bars.</p>'}<div class="ost">${instSteps(devK())}</div></section>`:''}
  </div><div class="odots">${Array.from({length:NS},(_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div><button class="btn gold onx" id="onx">Next</button>${INST&&ARW?`<div class="oarw ${ARW}" aria-hidden="true"><span>${ARW==='ios26'?'Tap ≡':ARW==='ios18'?'Tap Share':'Tap ⋮'}</span><svg width="16" height="20" viewBox="0 0 16 20"><path d="M8 1v16M2 11l6 7 6-7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>`:''}`;
  document.body.appendChild(o);
  const tr=o.querySelector('#otr'),dots=[...o.querySelectorAll('.odots i')],nx=o.querySelector('#onx');let pg=0;
